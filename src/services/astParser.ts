@@ -1,6 +1,5 @@
 import * as ts from "typescript";
 
-
 export function parseSourceCode(content: string): ts.SourceFile {
     const sourceFile = ts.createSourceFile(
         "sample.ts",
@@ -11,6 +10,12 @@ export function parseSourceCode(content: string): ts.SourceFile {
 
     return sourceFile;
 }
+
+export function findNodeType(sourceFile: ts.SourceFile): void {
+    ts.forEachChild(sourceFile, (child) => {
+        console.log(child);
+    })
+}
 const sampleCode = `
 const router = Router();
 router.get("/", getUsers);
@@ -19,4 +24,4 @@ router.post("/login", login);
 
 const sourceFile = parseSourceCode(sampleCode);
 
-console.log(sourceFile);
+console.log(sourceFile.statements[1]);
