@@ -13,7 +13,7 @@ export function parseSourceCode(content: string): ts.SourceFile {
 
 export function findNodeType(sourceFile: ts.SourceFile): void {
     ts.forEachChild(sourceFile, (child) => {
-        console.log("AST CHILD KIND: ", child.kind);
+        console.log("AST CHILD KIND: ", ts.SyntaxKind[child.kind]);
     })
 }
 const sampleCode = `
