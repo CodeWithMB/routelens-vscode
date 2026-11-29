@@ -13,7 +13,7 @@ export function parseSourceCode(content: string): ts.SourceFile {
 
 export function findNodeType(sourceFile: ts.SourceFile): void {
     ts.forEachChild(sourceFile, (child) => {
-        console.log(child);
+        console.log("AST CHILD KIND: ", child.kind);
     })
 }
 const sampleCode = `
@@ -25,3 +25,5 @@ router.post("/login", login);
 const sourceFile = parseSourceCode(sampleCode);
 
 console.log(sourceFile.statements[1]);
+
+findNodeType(sourceFile);
