@@ -11,11 +11,16 @@ export function parseSourceCode(content: string): ts.SourceFile {
     return sourceFile;
 }
 
-export function findNodeType(sourceFile: ts.SourceFile): void {
-    ts.forEachChild(sourceFile, (child) => {
-        console.log("AST CHILD KIND: ", ts.SyntaxKind[child.kind]);
-    })
+export function findNodeType(node: ts.Node, depth: number = 0): void {
+    console.log(
+        " ".repeat(depth * 2) + ts.SyntaxKind[node.kind]
+    );
+
+    ts.forEachChild(node, (child) => {
+        findNodeType(child, depth + 1);
+    });
 }
+
 const sampleCode = `
 const router = Router();
 router.get("/", getUsers);
