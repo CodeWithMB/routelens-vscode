@@ -12,6 +12,9 @@ export function parseSourceCode(content: string): ts.SourceFile {
 }
 
 export function findNodeType(node: ts.Node, depth: number = 0): void {
+    if(ts.isCallExpression(node)){
+        console.log("Found Expression: ", node.getText());
+    }
     console.log(
         " ".repeat(depth * 2) + ts.SyntaxKind[node.kind]
     );
