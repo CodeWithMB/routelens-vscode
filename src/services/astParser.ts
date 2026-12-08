@@ -5,6 +5,15 @@ export interface DiscoveredEndpoint {
     path: string;
 }
 
+const httpMethods = new Set(["get", "put", "post", "patch", "delete"]);
+export function extractEndpoints(
+    sourceFile: ts.SourceFile
+): DiscoveredEndpoint[]{
+    const endpoints: DiscoveredEndpoint[] = [];
+    findNodeType(sourceFile, endpoints);
+    return endpoints;
+}
+
 export function parseSourceCode(content: string): ts.SourceFile {
     const sourceFile = ts.createSourceFile(
         "sample.ts",
@@ -16,15 +25,12 @@ export function parseSourceCode(content: string): ts.SourceFile {
     return sourceFile;
 }
 
-export function findNodeType(node: ts.Node, depth: number = 0): void {
-    const httpMethods = ["get", "put", "post", "patch", "delete"];
-    const endpoints: DiscoveredEndpoint[] = [];
-
+function findNodeType(node: ts.Node, endpoints: DiscoveredEndpoint[], depth: number = 0): void {
     if(ts.isCallExpression(node)){
         if (ts.isPropertyAccessExpression(node.expression)) {
             // We'll inspect the method name here.
             const methodName = node.expression.name.text;
-            if(httpMethods.includes(methodName)){
+            if(httpMethods.has(methodName)){
                 const method = methodName.toUpperCase();
                 const firstArgument = node.arguments[0];
                 if(firstArgument && ts.isStringLiteral(firstArgument)){
@@ -44,7 +50,7 @@ export function findNodeType(node: ts.Node, depth: number = 0): void {
     );
 
     ts.forEachChild(node, (child) => {
-        findNodeType(child, depth + 1);
+        findNodeType(child, endpoints, depth + 1);
     });
 }
 
@@ -58,4 +64,5 @@ const sourceFile = parseSourceCode(sampleCode);
 
 console.log(sourceFile.statements[1]);
 
-findNodeType(sourceFile);
+const endpoints = extractEndpoints(sourceFile);
+console.log("Discovered endpoints:", endpoints);
