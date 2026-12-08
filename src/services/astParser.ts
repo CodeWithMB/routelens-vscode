@@ -18,6 +18,10 @@ export function findNodeType(node: ts.Node, depth: number = 0): void {
             // We'll inspect the method name here.
             const methodName = node.expression.name.text;
             if(httpMethods.includes(methodName)){
+                const method = methodName.toUpperCase();
+                const path = node.arguments[0]?.getText();
+                console.log("Method Name: ", method);
+                console.log("Path: ", path);
                 console.log("POTENTIAL API: ", node.getText());
             }
         }
