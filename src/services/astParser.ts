@@ -19,10 +19,12 @@ export function findNodeType(node: ts.Node, depth: number = 0): void {
             const methodName = node.expression.name.text;
             if(httpMethods.includes(methodName)){
                 const method = methodName.toUpperCase();
-                const path = node.arguments[0]?.getText();
+                const firstArgument = node.arguments[0];
+                if(firstArgument && ts.isStringLiteral(firstArgument)){
+                    const routePath = firstArgument.text;
+                    console.log("Route Path: ", routePath);
+                }
                 console.log("Method Name: ", method);
-                console.log("Path: ", path);
-                console.log("POTENTIAL API: ", node.getText());
             }
         }
     }
