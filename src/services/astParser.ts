@@ -12,8 +12,15 @@ export function parseSourceCode(content: string): ts.SourceFile {
 }
 
 export function findNodeType(node: ts.Node, depth: number = 0): void {
+    const httpMethods = ["get", "put", "post", "patch", "delete"];
     if(ts.isCallExpression(node)){
-        console.log("Found Expression: ", node.getText());
+        if (ts.isPropertyAccessExpression(node.expression)) {
+            // We'll inspect the method name here.
+            const methodName = node.expression.name.text;
+            if(httpMethods.includes(methodName)){
+                console.log("POTENTIAL API: ", node.getText());
+            }
+        }
     }
     console.log(
         " ".repeat(depth * 2) + ts.SyntaxKind[node.kind]
